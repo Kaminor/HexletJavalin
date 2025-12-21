@@ -1,0 +1,16 @@
+package org.example.hexlet;
+
+import io.javalin.Javalin;
+
+public class HelloWorld {
+    public static void main(String[] args) {
+        //создаём приложение
+        var app = Javalin.create(config -> config.bundledPlugins.enableDevLogging());
+        //описываем то, что загрузится по адресу
+        app.get("/hello", ctx -> {
+            var name = ctx.queryParamAsClass("name", String.class).getOrDefault("World!");
+            ctx.result("Hello, " + name);
+        });
+        app.start(7070);
+    }
+}
